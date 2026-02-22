@@ -1,0 +1,20 @@
+{
+    "$schema": "https://json.schemastore.org/package.json",
+    "private": true,
+    "scripts": {
+        "build": "npm run build:css:prod && npm run build:guest:prod && npm run build:js && npm run build:manifest",
+        "build:css": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch",
+        "build:css:prod": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify",
+        "build:guest": "tailwindcss -i ./resources/css/guest.css -o ./public/css/guest.css --watch",
+        "build:guest:prod": "tailwindcss -i ./resources/css/guest.css -o ./public/css/guest.css --minify",
+        "build:js": "cp resources/js/app.js public/js/app.js",
+        "build:manifest": "echo '{\"name\":\"Hub of Flower\",\"short_name\":\"HubOfFlower\",\"display\":\"standalone\",\"theme_color\":\"#10B981\",\"background_color\":\"#ffffff\"}' > public/manifest.json",
+        "build:prod": "npm run build:css:prod && npm run build:guest:prod && npm run build:js && npm run build:manifest",
+        "dev": "npm run build:css & npm run build:guest"
+    },
+    "devDependencies": {
+        "tailwindcss": "^3.4.0",
+        "autoprefixer": "^10.4.16",
+        "postcss": "^8.4.32"
+    }
+}
