@@ -60,5 +60,5 @@ For complete details, visit the [Laravel Migration Documentation](https://larave
 
 # Database Configuration
 
-- **Local Development:** Uses SQLite for simplicity and easy setup.
-- **Production:** Uses MySQL for robustness and scalability.
+- **Local Development:** Uses MySQL via Laravel Sail (Docker). The default connection is `mysql` with host `mysql`, user `sail`, and password `password` as configured in `.env` and `docker-compose.yml`.
+- **Production:** Uses MySQL for robustness and scalability (configure real credentials in `.env` on the server).

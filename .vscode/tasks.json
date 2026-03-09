@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Sail: up (start dev env)",
+      "type": "shell",
+      "command": "./vendor/bin/sail up -d",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sail: down (stop dev env)",
+      "type": "shell",
+      "command": "./vendor/bin/sail down",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sail: artisan migrate --seed",
+      "type": "shell",
+      "command": "./vendor/bin/sail artisan migrate --seed",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sail: artisan migrate:fresh --seed",
+      "type": "shell",
+      "command": "./vendor/bin/sail artisan migrate:fresh --seed",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sail: artisan test",
+      "type": "shell",
+      "command": "./vendor/bin/sail artisan test",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
