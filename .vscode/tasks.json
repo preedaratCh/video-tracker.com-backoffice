@@ -1,6 +1,38 @@
 {
   "version": "2.0.0",
+  "inputs": [
+    { "id": "composerPackage", "type": "promptString", "description": "Composer package (e.g. vendor/package)" },
+    { "id": "bunPackage", "type": "promptString", "description": "Bun/npm package (e.g. lodash)" }
+  ],
   "tasks": [
+    {
+      "label": "Sail: composer install",
+      "type": "shell",
+      "command": "./vendor/bin/sail composer install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sail: composer require (add package)",
+      "type": "shell",
+      "command": "./vendor/bin/sail composer require ${input:composerPackage}",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bun: install",
+      "type": "shell",
+      "command": "bun install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bun: add package",
+      "type": "shell",
+      "command": "bun add ${input:bunPackage}",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
     {
       "label": "Sail: up (start dev env)",
       "type": "shell",
